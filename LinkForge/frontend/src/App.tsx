@@ -1,5 +1,5 @@
-import { Suspense, lazy, useEffect, useState, type ComponentType } from 'react';
-import { Activity, ArrowLeftRight, Barcode as BarcodeIcon, Folder, Grid2X2, Home, Link2, Menu, QrCode, Settings as SettingsIcon, X } from 'lucide-react';
+import { Suspense, lazy, useEffect, useState } from 'react';
+import { Activity, ArrowLeftRight, Barcode as BarcodeIcon, Folder, Grid2X2, Home, Link2, Menu, QrCode, Settings as SettingsIcon, X, type LucideIcon } from 'lucide-react';
 import { ErrorBoundary, Skeleton } from './components/ui';
 import { ToastProvider } from './components/toast';
 import { PAGES, usePage, type PageId } from './lib/nav';
@@ -16,7 +16,7 @@ import About from './pages/About';
 // Bulk Tools pulls in JSZip + PapaParse, so it loads on demand to keep the first paint light.
 const BulkTools = lazy(() => import('./pages/BulkTools'));
 
-const NAV: { id: PageId; icon: ComponentType<{ size?: number }> }[] = [
+const NAV: { id: PageId; icon: LucideIcon }[] = [
   { id: 'dashboard', icon: Home },
   { id: 'qr', icon: QrCode },
   { id: 'barcode', icon: BarcodeIcon },
