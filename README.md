@@ -228,8 +228,8 @@ LinkForge uses modern web development technologies to deliver its frontend inter
 ## Backend Development
 
 - **Node.js** — Provides the JavaScript runtime for backend operations.
-- **Express.js** — Handles backend routes, application requests, and URL redirection.
-- **JSON-based Persistence** — Supports local data storage where implemented in the current build.
+- **Vercel Serverless Functions** (`LinkForge/api`) — Dependency-free Node handlers for the API and short-link redirects. The same handlers power the local dev server in `backend/`.
+- **Upstash Redis (free tier, optional)** — Persistent short-link storage in production; a JSON file or memory is used locally.
 
 ## Application Capabilities
 
@@ -289,47 +289,28 @@ Alternatively, open Visual Studio Code manually and select the LinkForge project
 
 ## 4. Install Dependencies
 
-Install the dependencies for the frontend:
+From the `LinkForge` folder:
 
 ```bash
+npm install
 npm install --prefix frontend
 ```
 
-Install the dependencies for the backend:
-
-```bash
-npm install --prefix backend
-```
-
-If the repository provides a root-level installation script or a different setup procedure, follow the instructions included with the current project files.
-
 ## 5. Configure Environment Variables
 
-Check the backend configuration for any required environment variables.
-
-If the project includes an `.env.example` file, create a local `.env` file using the provided template.
+Local development works with no configuration. To change defaults, copy `LinkForge/.env.example` to `LinkForge/backend/.env`.
 
 Do not commit private environment variables, credentials, or secrets to GitHub.
 
 ## 6. Start the Application
 
-Start the frontend and backend using the development commands defined in their respective `package.json` files.
-
-For example, if the configured scripts use Vite and Node.js:
-
-Frontend:
+From the `LinkForge` folder, start the web app (http://localhost:5173) and API (http://localhost:4000) together:
 
 ```bash
-cd frontend
 npm run dev
 ```
 
-Backend:
-
-```bash
-cd backend
-npm run dev
-```
+Run the tests with `npm test` and the production build with `npm run build`.
 
 If the project includes Windows setup scripts, you may also use the provided installation and startup batch files.
 
@@ -541,6 +522,17 @@ LinkForge/
 
 ---
 
+# ☁️ Deploying to Vercel
+
+1. Import the repository in Vercel and set **Root Directory** to `LinkForge`. Everything else comes from `vercel.json` (Framework Preset: *Other*, Install: `npm install && npm install --prefix frontend`, Build: `npm run build --prefix frontend`, Output: `frontend/dist`).
+2. For persistent short links, add the free **Upstash (Redis)** integration under Storage and connect it to the project. It injects `KV_REST_API_URL` / `KV_REST_API_TOKEN`, which LinkForge reads automatically. Without it, links reset on cold starts (the app shows a warning).
+3. Deploy. Short links resolve at `/<alias>`; the API lives under `/api/*`.
+
+4. *(Optional)* **GitHub sign-in** keeps short links across devices: create a GitHub OAuth App with callback `https://YOUR-DOMAIN/api/auth/callback`, then set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and `SESSION_SECRET` (32+ random characters). Without them the Account card in Settings explains that sign-in is unavailable.
+5. *(Optional)* **Error monitoring**: client and API errors are written to Vercel → Logs as `[client-error]`. Set `ERROR_WEBHOOK_URL` (Slack or Discord incoming webhook) to receive them as messages.
+
+See `LinkForge/.env.example` for every variable.
+
 # 🧪 Testing
 
 When making changes to LinkForge, test the application to ensure that existing functionality remains intact.
@@ -580,8 +572,8 @@ The following considerations should be kept in mind:
 - QR code and barcode generation depend on the supported input formats and available generation libraries.
 - Not every barcode format supports the same types of information.
 - Generated QR codes and barcodes should be tested with compatible scanning applications or devices.
-- Short links depend on the availability of the backend service.
-- Link redirection requires the backend to be accessible.
+- Short links depend on the serverless API. There are no accounts: links belong to the workspace key stored in your browser (Settings).
+- Without Redis configured, short links are temporary.
 - Analytics reflect the activity that the application is configured to collect.
 - Bulk processing may be affected by file size, entry count, and browser or server resource limitations.
 - Imported CSV and TXT files should follow the expected input format.
