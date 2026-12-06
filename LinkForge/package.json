@@ -3,8 +3,10 @@
   "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "LinkForge — QR codes, barcodes and short links in one workspace.",
-  "engines": { "node": ">=20" },
+  "description": "LinkForge - QR codes, barcodes and short links in one workspace.",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "postinstall": "npm install --prefix frontend",
     "dev": "concurrently -n web,api -c magenta,cyan \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
