@@ -1,19 +1,12 @@
 {
   "name": "linkforge-backend",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
+  "description": "LinkForge API core. Zero runtime dependencies; the same handlers power the Vercel functions in /api and this local dev server.",
   "scripts": {
     "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
-  },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "express-rate-limit": "^7.5.0",
-    "helmet": "^8.0.0",
-    "nanoid": "^5.0.9"
+    "start": "node src/server.js",
+    "test": "node --test \"test/*.test.js\""
   }
 }
