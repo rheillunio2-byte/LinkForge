@@ -1,11 +1,20 @@
 {
   "name": "linkforge",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
+  "type": "module",
+  "description": "LinkForge — QR codes, barcodes and short links in one workspace.",
+  "engines": { "node": ">=20" },
   "scripts": {
-    "dev": "concurrently \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
+    "postinstall": "npm install --prefix frontend",
+    "dev": "concurrently -n web,api -c magenta,cyan \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
     "build": "npm run build --prefix frontend",
-    "start": "npm start --prefix backend"
+    "start": "npm start --prefix backend",
+    "test": "npm test --prefix backend && npm test --prefix frontend",
+    "typecheck": "npm run typecheck --prefix frontend"
+  },
+  "optionalDependencies": {
+    "bcryptjs": "^2.4.3"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
